@@ -28,7 +28,10 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "src/app/page.jsx",
+    "src/components/Text.jsx",
+    "src/components/Icon.jsx"
   ],
   "exclude": ["node_modules"]
 }

@@ -14,9 +14,14 @@ export default function HomePage() {
   const router = useRouter();
   const [editing, setEditing] = useState(null);
 
+  function sair() {
+    sessionStorage.removeItem("credenciais");
+    router.push("/login");
+  }
+
   return (
     <>
-      <Header initial={user.initial} onLogout={() => router.push("/login")} />
+      <Header initial={user.initial} onLogout={() => sair()} />
       <main className="px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] text-[#1a1a1c] md:px-14 md:py-10">
         <div className="mx-auto max-w-332">
           <h1 className="sr-only mb-8 text-2xl text-[#737382] md:not-sr-only md:mb-8">

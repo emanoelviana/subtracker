@@ -29,7 +29,7 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts",
-    "src/app/page.jsx",
+    "src/app/(plataforma)/page.jsx",
     "src/components/Text.jsx",
     "src/components/Icon.jsx"
   ],

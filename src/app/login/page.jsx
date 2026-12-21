@@ -14,6 +14,25 @@ import { useRouter } from "next/navigation";
 export default function LoginPage() {
   const router = useRouter();
 
+  async function login(e) {
+    e.preventDefault();
+
+    const { email, senha } = Object.fromEntries(new FormData(e.currentTarget));
+
+    const credenciais = `${email}:${senha}`;
+
+    const base64 = btoa(credenciais);
+
+    const res = await fetch("/api/login", {
+      headers: { Authorization: `Basic ${base64}` },
+    });
+
+    if (!res.ok) return setError((await res.json()).erro);
+
+    sessionStorage.setItem("credenciais", credenciais);
+    router.push("/");
+  }
+
   return (
     <main className="grid min-h-dvh w-full grid-cols-1 lg:grid-cols-2">
       <div className="hidden lg:relative lg:block lg:min-h-dvh">
@@ -34,19 +53,27 @@ export default function LoginPage() {
           <Text as="h1" variant={"headline-small"} className={"text-center"}>
             Acesse sua conta
           </Text>
-          <form action="/" className="flex flex-col gap-6">
+          <form onSubmit={(e) => login(e)} className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-              <FormField title={"Email"} component={TextFormField} />
               <FormField
+                title={"Email"}
+                component={TextFormField}
+                name="email"
+              />
+              <FormField
+                name="senha"
                 title="Senha"
                 component={PasswordFormField}
                 autoComplete="current-password"
               />
+              <Text as="p" role="alert" className="text-red-700" hidden>
+                E-mail ou senha incorretos. Tente novamente.
+              </Text>
             </div>
             <ButtonMain
               breakpoint={"responsive"}
               className={"w-full"}
-              onClick={() => router.push("/")}
+              type="submit"
             >
               Entrar
             </ButtonMain>

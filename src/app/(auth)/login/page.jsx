@@ -10,24 +10,9 @@ import { RiGoogleFill } from "@remixicon/react";
 import Logo from "../../../components/Logo";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { signIn } from "next-auth/react";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [error, setError] = useState("");
-
-  async function login(e) {
-    e.preventDefault();
-
-    const { email, senha } = Object.fromEntries(new FormData(e.currentTarget));
-
-    const res = await signIn("credentials", { email, senha, redirect: false });
-
-    if (res?.error) return setError("E-mail ou senha incorretos");
-
-    router.push("/");
-  }
 
   return (
     <main className="grid min-h-dvh w-full grid-cols-1 lg:grid-cols-2">
@@ -49,12 +34,13 @@ export default function LoginPage() {
           <Text as="h1" variant={"headline-small"} className={"text-center"}>
             Acesse sua conta
           </Text>
-          <form onSubmit={login} className="flex flex-col gap-6">
-            {error && (
-              <Text as="p" role="alert" className="text-red-700">
-                {error}
-              </Text>
-            )}
+          <form
+            className="flex flex-col gap-6"
+            onSubmit={(event) => {
+              event.preventDefault();
+              router.push("/");
+            }}
+          >
             <div className="flex flex-col gap-4">
               <FormField
                 title={"Email"}

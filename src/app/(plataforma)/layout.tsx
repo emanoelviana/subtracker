@@ -1,28 +1,21 @@
-"use client";
+import { redirect } from "next/navigation";
+import React, { Suspense } from "react";
+import { auth } from "@/auth";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+async function ApenasLogado(props: { children: React.ReactNode }) {
+  const session = await auth();
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  const router = useRouter();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const children = props.children;
 
-  useEffect(() => {
-    const credentials = sessionStorage.getItem("credenciais");
-
-    if (!credentials) return router.push("/login");
-
-    const base64 = btoa(credentials);
-
-    fetch("/api/login", {
-      headers: { Authorization: `Basic ${base64}` },
-    }).then((res) => {
-      if (!res.ok) return router.push("/login");
-      setIsAuthenticated(true);
-    });
-  }, [router]);
-
-  if (!isAuthenticated) return null;
+  if (!session) redirect("/login");
 
   return <>{children}</>;
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <Suspense fallback={null}>
+      <ApenasLogado>{children}</ApenasLogado>
+    </Suspense>
+  );
 }

@@ -1,35 +1,31 @@
 "use client";
 
-import Text from "../../components/Text";
-import FormField from "../../components/FormField";
-import TextFormField from "../../components/TextFormField";
-import PasswordFormField from "../../components/PasswordFormField";
-import ButtonMain from "../../components/ButtonMain";
-import Divider from "../../components/Divider";
+import Text from "../../../components/Text";
+import FormField from "../../../components/FormField";
+import TextFormField from "../../../components/TextFormField";
+import PasswordFormField from "../../../components/PasswordFormField";
+import ButtonMain from "../../../components/ButtonMain";
+import Divider from "../../../components/Divider";
 import { RiGoogleFill } from "@remixicon/react";
-import Logo from "../../components/Logo";
+import Logo from "../../../components/Logo";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { signIn } from "next-auth/react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const [error, setError] = useState("");
 
   async function login(e) {
     e.preventDefault();
 
     const { email, senha } = Object.fromEntries(new FormData(e.currentTarget));
 
-    const credenciais = `${email}:${senha}`;
+    const res = await signIn("credentials", { email, senha, redirect: false });
 
-    const base64 = btoa(credenciais);
+    if (res?.error) return setError("E-mail ou senha incorretos");
 
-    const res = await fetch("/api/login", {
-      headers: { Authorization: `Basic ${base64}` },
-    });
-
-    if (!res.ok) return setError((await res.json()).erro);
-
-    sessionStorage.setItem("credenciais", credenciais);
     router.push("/");
   }
 
@@ -53,7 +49,12 @@ export default function LoginPage() {
           <Text as="h1" variant={"headline-small"} className={"text-center"}>
             Acesse sua conta
           </Text>
-          <form onSubmit={(e) => login(e)} className="flex flex-col gap-6">
+          <form onSubmit={login} className="flex flex-col gap-6">
+            {error && (
+              <Text as="p" role="alert" className="text-red-700">
+                {error}
+              </Text>
+            )}
             <div className="flex flex-col gap-4">
               <FormField
                 title={"Email"}
@@ -66,9 +67,6 @@ export default function LoginPage() {
                 component={PasswordFormField}
                 autoComplete="current-password"
               />
-              <Text as="p" role="alert" className="text-red-700" hidden>
-                E-mail ou senha incorretos. Tente novamente.
-              </Text>
             </div>
             <ButtonMain
               breakpoint={"responsive"}
@@ -87,6 +85,20 @@ export default function LoginPage() {
             >
               Continuar com o Google
             </ButtonMain>
+            <div className="flex flex-col items-center gap-4 pt-4">
+              <Divider />
+              <Text as="h2" variant={"title-medium"}>
+                Não tem uma conta?
+              </Text>
+              <ButtonMain
+                variant={"neutral"}
+                breakpoint="responsive"
+                className={"w-full"}
+                onClick={() => router.push("/signup")}
+              >
+                Cadastre-se
+              </ButtonMain>
+            </div>
           </form>
         </div>
       </section>

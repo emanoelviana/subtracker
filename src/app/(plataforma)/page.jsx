@@ -1,7 +1,6 @@
 "use client";
 
 import Header from "@/components/Header";
-import { useRouter } from "next/navigation";
 import CardData from "@/components/CardData";
 import { useState } from "react";
 import TableHeader from "@/components/subscriptions/TableHeader";
@@ -9,19 +8,18 @@ import SubscriptionTable from "@/components/subscriptions/SubscriptionTable";
 import SubscriptionDialog from "@/components/subscriptions/SubscriptionDialog";
 
 import { dashboardSummary, subscriptions, user } from "@/lib/mockContent";
+import { signOut } from "next-auth/react";
 
 export default function HomePage() {
-  const router = useRouter();
   const [editing, setEditing] = useState(null);
 
   function sair() {
-    sessionStorage.removeItem("credenciais");
-    router.push("/login");
+    signOut({ redirectTo: "/login" });
   }
 
   return (
     <>
-      <Header initial={user.initial} onLogout={() => sair()} />
+      <Header initial={user.initial} onLogout={sair} />
       <main className="px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] text-[#1a1a1c] md:px-14 md:py-10">
         <div className="mx-auto max-w-332">
           <h1 className="sr-only mb-8 text-2xl text-[#737382] md:not-sr-only md:mb-8">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SessionProvider } from "next-auth/react";
 import { Geist } from "next/font/google";
 import "@/app/globals.css";
 const geist = Geist({
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR">
-      <body className={`${geist.className} min-h-dvh`}>{children}</body>
+      <body className={`${geist.className} min-h-dvh`}>
+        <SessionProvider>{children}</SessionProvider>
+      </body>
     </html>
   );
 }

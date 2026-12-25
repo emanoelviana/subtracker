@@ -1,6 +1,6 @@
 import Text from "../../../components/Text";
 import ButtonMain from "../../../components/ButtonMain";
-import { RiGoogleFill } from "@remixicon/react";
+import { RiGoogleFill, RiMailLine } from "@remixicon/react";
 import Logo from "../../../components/Logo";
 import Image from "next/image";
 import { signIn } from "auth";
@@ -44,6 +44,23 @@ export default function LoginPage() {
               Continuar com o Google
             </ButtonMain>
           </form>
+          <ButtonMain
+            variant={"outlined"}
+            showLeftIcon={true}
+            leftIcon={RiMailLine}
+            breakpoint={"responsive"}
+            className={"w-full"}
+            onClick={async () => {
+              "use server";
+              await signIn("email", {
+                email: "emanoelvianads@gmail.com",
+                callbackUrl: "/dashboard",
+                redirect: false,
+              });
+            }}
+          >
+            Continuar com Email
+          </ButtonMain>
         </div>
       </section>
     </main>

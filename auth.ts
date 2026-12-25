@@ -1,8 +1,9 @@
-import type { NextAuthConfig } from "next-auth";
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
+// import Email from "next-auth/providers/nodemailer";
+// import { MemoryAdapter } from "./memoryAdapter";
 
-const config = {
+export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [Google],
 
   pages: {
@@ -12,6 +13,4 @@ const config = {
   callbacks: {
     authorized: ({ auth }) => !!auth,
   },
-} satisfies NextAuthConfig;
-
-export const { handlers, auth, signIn, signOut } = NextAuth(config);
+});

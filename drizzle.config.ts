@@ -1,0 +1,14 @@
+import { loadEnvFile } from "node:process";
+import { defineConfig } from "drizzle-kit";
+
+loadEnvFile(".env.local");
+
+export default defineConfig({
+  schema: "./src/db/schema.js",
+  out: "./drizzle",
+  dialect: "turso",
+  dbCredentials: {
+    url: process.env.TURSO_DATABASE_URL!,
+    authToken: process.env.TURSO_AUTH_TOKEN!,
+  },
+});

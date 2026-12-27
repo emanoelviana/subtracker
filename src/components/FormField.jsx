@@ -5,6 +5,7 @@ export default function FormField({
   title,
   component: Control = TextFormField,
   className = "",
+  error,
   ...props
 }) {
   return (
@@ -13,6 +14,11 @@ export default function FormField({
         {title}
       </Text>
       <Control {...props} />
+      {error && (
+        <span role="alert" className="text-sm text-red-700">
+          {error}
+        </span>
+      )}
     </label>
   );
 }

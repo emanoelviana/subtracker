@@ -12,7 +12,11 @@ export default function SubscriptionTable({ items, onEdit }) {
         <thead className="hidden lg:table-header-group">
           <tr className="h-16 border-b border-[#ceced4] text-[#737382]">
             {columns.map((column) => (
-              <th key={column} scope="col" className="w-[13.55%] font-normal first:w-auto first:pl-4">
+              <th
+                key={column}
+                scope="col"
+                className="w-[13.55%] font-normal first:w-auto first:pl-4"
+              >
                 {column}
               </th>
             ))}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { RiEdit2Line } from "@remixicon/react";
 import Icon from "../Icon";
 import Text from "../Text";
+import { formatCurrency } from "../../lib/formatCurrency";
 
 export default function TableRow({ item, onEdit }) {
   const status = item.active ? "Ativo" : "Inativo";
@@ -29,14 +30,25 @@ export default function TableRow({ item, onEdit }) {
           </Text>
         </div>
       </th>
-      <td className="w-21 whitespace-nowrap lg:w-auto">{item.priceLabel}</td>
-      <td className="hidden lg:table-cell">{item.plan}</td>
+      <td className="w-21 whitespace-nowrap lg:w-auto">
+        {formatCurrency(item.price)}
+      </td>
+      <td className="hidden lg:table-cell">{item.billing}</td>
       <td className="hidden lg:table-cell">
-        <time dateTime={item.due}>{item.dueLabel}</time>
+        <time dateTime={item.due}>{item.renewalDate}</time>
       </td>
       <td className="w-5 lg:w-auto">
-        <span className="flex items-center justify-center gap-2 lg:justify-start" title={status}>
-          <span className={item.active ? "size-2 rounded-full bg-[#1fce00]" : "size-2 rounded-full bg-zinc-400"} />
+        <span
+          className="flex items-center justify-center gap-2 lg:justify-start"
+          title={status}
+        >
+          <span
+            className={
+              item.active
+                ? "size-2 rounded-full bg-[#1fce00]"
+                : "size-2 rounded-full bg-zinc-400"
+            }
+          />
           <span className="sr-only lg:not-sr-only">{status}</span>
         </span>
       </td>
